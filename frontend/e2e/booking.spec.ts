@@ -1,0 +1,30 @@
+import { expect, test } from '@playwright/test'
+
+test('patient can complete the five-step booking journey and find the saved visit', async ({ page }) => {
+  await page.goto('/')
+  await page.getByRole('button', { name: 'Patient · Mohamed Nasreldeen' }).click()
+  await expect(page.getByRole('heading', { name: 'Good day, Mohamed' })).toBeVisible()
+  await page.getByRole('button', { name: 'Find a doctor', exact: true }).click()
+  await page.getByRole('button', { name: /Availability/ }).first().click()
+  await expect(page.locator('.slot-button').first()).toBeVisible({ timeout: 15_000 })
+  await page.locator('.slot-button').first().click()
+  await page.getByRole('button', { name: /Review booking/ }).click()
+  await page.getByRole('button', { name: /Confirm appointment/ }).click()
+  await expect(page.getByRole('heading', { name: "You're all set" })).toBeVisible({ timeout: 15_000 })
+  await page.getByRole('button', { name: 'View appointments' }).click()
+  await expect(page.getByRole('heading', { name: 'My appointments' })).toBeVisible()
+  await expect(page.getByText('HC-', { exact: false }).first()).toBeVisible()
+})
+
+test('administrator sees protected administration screens and patient routes remain denied', async ({ page }) => {
+  await page.goto('/')
+  await page.getByRole('button', { name: 'Administrator · Alla Mohamed Ali' }).click()
+  await expect(page.getByRole('heading', { name: 'A clear view of clinic operations' })).toBeVisible()
+  await page.goto('/screen/SCR-32')
+  await expect(page.getByRole('heading', { name: 'Audit log' })).toBeVisible()
+  await page.getByRole('button', { name: /Sign out/ }).click()
+  await page.getByRole('button', { name: 'Patient · Mohamed Nasreldeen' }).click()
+  await expect(page.getByRole('heading', { name: 'Good day, Mohamed' })).toBeVisible()
+  await page.goto('/screen/SCR-32')
+  await expect(page.getByRole('heading', { name: 'This workspace is role protected' })).toBeVisible()
+})

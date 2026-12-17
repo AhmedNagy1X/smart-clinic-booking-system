@@ -1,0 +1,44 @@
+# Environment files and credentials. Keep only the placeholder template.
+.env
+.env.*
+!.env.example
+!.env.*.example
+**/.env
+**/.env.*
+!**/.env.example
+!**/.env.*.example
+
+# Local secrets, keys, and database exports
+*.pem
+*.key
+*.p12
+*.pfx
+*.sqlite
+*.sqlite3
+*.db
+*.dump
+*.sql
+secrets/
+backups/
+
+# Local IDE/provider metadata
+.DS_Store
+.vercel/
+.railway/
+.idea/
+.vscode/
+
+# Python/Node builds and test artifacts
+.venv/
+venv/
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+node_modules/
+dist/
+coverage/
+playwright-report/
+test-results/
+*.tsbuildinfo
+*.log
